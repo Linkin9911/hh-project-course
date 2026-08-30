@@ -1,0 +1,44 @@
+[project]
+name = "pythonproject"
+version = "0.1.0"
+description = ""
+authors = [
+  {name = "Alina_Potapova", email = "linkin9911@gmail.com"}
+]
+requires-python = "^3.14"
+
+dependencies = [
+  "pytest>=9.0.3,<10.0.0",
+  "requests>=2.34.2,<3.0.0",
+  "python-dotenv>=1.2.3,<2.0.0",
+  "psycopg2-binary>=2.9.12,<3.0.0"
+]
+
+
+[tool.poetry]
+package-mode = false
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "flake8 (>=7.3.0,<8.0.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)",
+    "pytest (>=9.1.1,<10.0.0)"
+]
+
+[tool.mypy]
+python_version = "3.14"
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["python_dotenv.*", "psycopg2.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v"
